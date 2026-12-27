@@ -1,0 +1,8 @@
+{
+    "rewrites": [
+        {
+            "source": "/api/(.*)",
+            "destination": "https://smart-lib-2-n8b5.onrender.com/api/$1"
+        }
+    ]
+}
