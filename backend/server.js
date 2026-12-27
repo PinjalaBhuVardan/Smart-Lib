@@ -130,6 +130,8 @@ const createDefaultAdmin = async () => {
       console.log('Admin created: ADMIN001 / Admin@123');
     } else {
       const match = await bcrypt.compare('Admin@123', admin.password);
+      console.log('Admin password verification:', match);
+      console.log('Admin roll number:', admin.rollNo);
       if (!match) {
         admin.password = await bcrypt.hash('Admin@123', 12);
         await admin.save({ validateBeforeSave: false });
