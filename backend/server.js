@@ -115,29 +115,32 @@ cron.schedule('* * * * *', async () => {
 
 const createDefaultAdmin = async () => {
   try {
-    const bcrypt = require('bcryptjs');
-    const admin = await User.findOne({ role: 'admin' });
+    const admin = await User.findOne({
+      rollNo: 'ADMIN001',
+      role: 'admin'
+    });
+
     if (!admin) {
-      const hashed = await bcrypt.hash('Admin@123', 12);
       await User.create({
         rollNo: 'ADMIN001',
         name: 'System Admin',
         email: process.env.EMAIL_USER || 'admin@smartlibrary.com',
-        password: hashed,
+        password: 'Admin@123',
         role: 'admin',
         isEmailVerified: true
       });
-      console.log('Admin created: ADMIN001 / Admin@123');
+
+      console.log('Admin created: ADMIN001');
     } else {
-      const match = await bcrypt.compare('Admin@123', admin.password);
-      console.log('Admin password verification:', match);
-      console.log('Admin roll number:', admin.rollNo);
+      const match = await admin.comparePassword('Admin@123');
+
       if (!match) {
-        admin.password = await bcrypt.hash('Admin@123', 12);
+        admin.password = 'Admin@123';
         await admin.save({ validateBeforeSave: false });
+
         console.log('Admin password fixed');
       } else {
-        console.log('Admin ready: ADMIN001 / Admin@123');
+        console.log('Admin ready: ADMIN001');
       }
     }
   } catch (err) {
