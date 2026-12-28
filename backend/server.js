@@ -130,21 +130,12 @@ const createDefaultAdmin = async () => {
         isEmailVerified: true
       });
 
-      console.log('Admin created: ADMIN001');
+      console.log('Default admin created successfully');
     } else {
-      const match = await admin.comparePassword('Admin@123');
-
-      if (!match) {
-        admin.password = 'Admin@123';
-        await admin.save({ validateBeforeSave: false });
-
-        console.log('Admin password fixed');
-      } else {
-        console.log('Admin ready: ADMIN001');
-      }
+      console.log('Existing admin found. Password was not changed.');
     }
   } catch (err) {
-    console.error('Admin error:', err.message);
+    console.error('Admin initialization error:', err.message);
   }
 };
 
